@@ -8,16 +8,58 @@ signal control framework.
 ```text
 src/
 ├── .sumo.cfg                 # Default GUI configuration (grid3x3)
-├── requirements.txt          # Python dependencies for the backend
+├── README.md                 # Setup and usage documentation
 ├── scenarios/                # SUMO networks, routes, and scenario configs
 │   ├── Katunayake/
+│   │   ├── clean_routes.py
+│   │   ├── extract_routes.py
+│   │   ├── generate_demand.py
+│   │   ├── katunayake.net.xml
+│   │   ├── katunayake.osm
+│   │   ├── katunayake.rou.alt.xml
+│   │   ├── katunayake.rou.xml
+│   │   ├── katunayake.routes.xml
+│   │   ├── katunayake.routes_temp.alt.xml
+│   │   ├── katunayake.routes_temp.xml
+│   │   ├── katunayake.sumocfg
+│   │   ├── katunayake.trips.xml
+│   │   └── katunayake_cleaned.rou.xml
 │   ├── RealMapRajagiriyaToKollupitiya/
+│   │   ├── map.poly.xml
+│   │   ├── map.rou.xml
+│   │   ├── mapishara.sumo.cfg
+│   │   └── test.net.xml
 │   ├── grid2x2/
+│   │   ├── grid2x2.net.xml
+│   │   ├── grid2x2.rou.xml
+│   │   ├── grid2x2.settings.xml
+│   │   └── grid2x2.sumo.cfg
 │   └── grid3x3/
-└── sumo/                     # Flask API and traffic-control modules
-    ├── app.py
+│       ├── e2_output.xml
+│       ├── grid3x3.net.xml
+│       ├── grid3x3.rou.xml
+│       ├── grid3x3.settings.xml
+│       └── grid3x3.sumo.cfg
+└── sumo/                     # Flask API, controllers, and optimizers
+    ├── app.py               # Flask and WebSocket application entry point
+    ├── config.py            # Development and production configuration
+    ├── API_DOCUMENTATION.md # API endpoint documentation
+    ├── mpc_baseline_metrics.json
+    ├── test_optimizer_standalone.py
+    ├── data/
+    │   └── logs/
+    │       └── baseline.csv
     ├── Controllers/
+    │   ├── __init__.py
+    │   ├── data_controller.py
+    │   ├── green_wave_controller.py
+    │   ├── scenario_controller.py
+    │   ├── simulation_controller.py
+    │   └── state_controller.py
     └── optimizers/
+        ├── evps_adapter.py
+        ├── gnn_adapter.py
+        └── mpc_adapter.py
 ```
 
 The commands below assume they are run from the repository root:
@@ -28,57 +70,27 @@ cd traffic-signal-control-framework
 
 ## 1. Install SUMO
 
-Install SUMO and make sure both `sumo` and `sumo-gui` are available on your
-`PATH`.
+The verified macOS installation for this project is Eclipse SUMO 1.27.1 in
+`/Library/Frameworks/EclipseSUMO.framework/`. The matching SUMO Python APIs
+must use the same release: `traci==1.27.1` and `libsumo==1.27.1`. These exact
+versions are pinned in the repository-root `requirements.txt`.
 
-### macOS
+Set the environment for the current terminal:
 
 ```bash
-brew install sumo
+export SUMO_INSTALL=/Library/Frameworks/EclipseSUMO.framework/Versions/1.27.1/EclipseSUMO
+export SUMO_HOME="$SUMO_INSTALL/share/sumo"
+export PATH="$SUMO_INSTALL/bin:$PATH"
 sumo --version
 sumo-gui --version
 ```
 
-Set `SUMO_HOME` for the current terminal:
-
-```bash
-export SUMO_HOME="$(brew --prefix sumo)/share/sumo"
-```
-
-### Ubuntu/Debian
-
-```bash
-sudo add-apt-repository ppa:sumo/stable
-sudo apt-get update
-sudo apt-get install sumo sumo-tools
-sumo --version
-sumo-gui --version
-```
-
-Set `SUMO_HOME` for the current terminal if it is not already configured:
-
-```bash
-export SUMO_HOME=/usr/share/sumo
-```
-
-### Windows
-
-Install SUMO from the [official SUMO downloads](https://sumo.dlr.de/docs/Downloads.php)
-page, then set `SUMO_HOME` in PowerShell:
-
-```powershell
-$env:SUMO_HOME = "C:\Program Files (x86)\Eclipse\Sumo"
-```
-
-Add the SUMO `bin` directory to `PATH`, then verify the installation:
-
-```powershell
-sumo --version
-sumo-gui --version
-```
-
-To keep `SUMO_HOME` after restarting PowerShell, add it as a user environment
-variable instead of setting it only for the current terminal.
+Both version commands should report SUMO 1.27.1. `SUMO_HOME` points to the
+directory containing SUMO's `tools/`, which the Python backend uses for
+TraCI and `sumolib`. For other operating systems, use the
+[official SUMO downloads](https://sumo.dlr.de/docs/Downloads.php) and install
+SUMO 1.27.1; other platform-specific setup instructions have not been
+verified for this project.
 
 ## 2. Create a Python environment
 
@@ -90,7 +102,7 @@ Create and activate a virtual environment from the repository root:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r src/requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Windows PowerShell
@@ -99,7 +111,7 @@ python -m pip install -r src/requirements.txt
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r src\requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 If PowerShell blocks activation scripts, run PowerShell as your user and
@@ -137,22 +149,18 @@ its directory so the local Python imports resolve correctly:
 
 ```bash
 source .venv/bin/activate
-export SUMO_HOME="$(brew --prefix sumo)/share/sumo" # macOS only
+export SUMO_INSTALL=/Library/Frameworks/EclipseSUMO.framework/Versions/1.27.1/EclipseSUMO
+export SUMO_HOME="$SUMO_INSTALL/share/sumo"
+export PATH="$SUMO_INSTALL/bin:$PATH"
 cd src/sumo
 python app.py
-```
-
-On Linux, replace the `SUMO_HOME` assignment with:
-
-```bash
-export SUMO_HOME=/usr/share/sumo
 ```
 
 ### Windows PowerShell
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-$env:SUMO_HOME = "C:\Program Files (x86)\Eclipse\Sumo"
+$env:SUMO_HOME = "C:\path\to\SUMO\share\sumo"
 Set-Location src\sumo
 python app.py
 ```
@@ -209,6 +217,6 @@ the SUMO window or pressing `Ctrl+C` in the terminal that launched it.
   open a new terminal.
 - **`ModuleNotFoundError` after creating the environment:** Confirm that the
   virtual environment is active and rerun
-  `python -m pip install -r src/requirements.txt`.
+  `python -m pip install -r requirements.txt`.
 - **Port 5001 is already in use:** Stop the existing backend process before
   starting another instance.
