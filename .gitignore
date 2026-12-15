@@ -113,3 +113,30 @@ dist/
 # Node
 # ---------------------------
 node_modules/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# SUMO generated outputs
+*.tripinfo.xml
+*.emission.xml
+*.fcd.xml
+*.statistic.xml
+
+# Training outputs
+checkpoints/
+models/
+tensorboard/
+wandb/
+
+# Generated results
+results/plots/
+results/metrics/
+
+# OS
+.DS_Store
+Thumbs.db
