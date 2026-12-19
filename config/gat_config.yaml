@@ -1,0 +1,12 @@
+# Values carried over from services/gnn_optimizer/src/config.py.
+model:
+  type: recurrent_heterogeneous_gat_actor_critic
+  hidden_dim: 64
+  attention_heads: 2
+  dropout: 0.15
+  use_gru: true
+graph:
+  signal_phase_features: 4
+  intersection_input_dim: 6
+  lane_input_dim: 3
+  edge_input_dim: 2

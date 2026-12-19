@@ -1,0 +1,9 @@
+sumo:
+  default_scenario: grid3x3
+  config: src/scenarios/grid3x3/grid3x3.sumo.cfg
+  network: src/scenarios/grid3x3/grid3x3.net.xml
+  routes: src/scenarios/grid3x3/grid3x3.rou.xml
+  step_length: 1.0
+  gui: true
+  action_interval: 15
+  minimum_green_time: 5

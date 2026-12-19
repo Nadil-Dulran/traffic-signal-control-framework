@@ -1,0 +1,12 @@
+# Planned settings only. No DDQN agent/trainer is implemented in this folder.
+implementation_status: not_implemented
+agent:
+  algorithm: double_dqn
+  learning_rate: 0.0001
+  discount_factor: 0.99
+  replay_buffer_capacity: 100000
+  batch_size: 64
+  target_update_interval: 1000
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 0.995

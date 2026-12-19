@@ -1,0 +1,8 @@
+seed: 42
+episodes: 300
+steps_per_episode: 1000
+evaluation_interval: 10
+output_dir: results
+scenario: grid3x3
+# Proposed hybrid experiments are not implemented yet.
+hybrid_pipeline_status: not_implemented
