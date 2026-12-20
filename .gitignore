@@ -134,8 +134,8 @@ tensorboard/
 wandb/
 
 # Generated results
-results/plots/
-results/metrics/
+# results/plots/
+# results/metrics/
 
 # OS
 .DS_Store
