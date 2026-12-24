@@ -28,3 +28,15 @@ The proposed methodology is:
 | TraCI simulation API | Implemented | `src/sumo/app.py` and `src/sumo/Controllers/` |
 | Traffic snapshot extraction | Implemented for existing HGAT | `research/environment/traffic_environment.py` |
 | Reward calculation | Implemented for existing HGAT | `research/environment/reward_calculator.py` |
+| Heterogeneous graph construction | Implemented | `research/graph/graph_builder.py` |
+| Recurrent HGAT/actor-critic | Implemented in existing source | `research/gat/spatio_temporal_gat.py` |
+| GAT policy head/dropout | Implemented | `research/gat/policy_head.py`, `research/gat/uncertainty.py` |
+| GNN/MPC/EV optimizers | Integrated through existing services | `src/sumo/optimizers/` |
+| ST-GAT interaction-strength estimation | Planned | No estimated-strength module is currently implemented |
+| Dynamic coordination groups | Planned | No live interaction/group module is currently implemented |
+| Independent DDQN | Planned | No DDQN implementation is currently present |
+| Coordinated DDQN | Planned | No coordinated DDQN implementation is currently present |
+| Fixed-time fallback | Planned | No standalone fallback controller is currently present |
+| Action validation | Planned | No standalone validator is currently present |
+| Response-time monitoring | Planned | No standalone monitor is currently present |
+| Experiments/evaluation | Partially documented | Existing HGAT evaluation helper only; experiment runners remain planned |
