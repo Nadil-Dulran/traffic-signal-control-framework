@@ -20,3 +20,11 @@ The proposed methodology is:
 6. Compare the proposed framework with fixed-time, independent-RL, and
    coordinated-RL baselines.
 
+## Implementation status
+
+| Area | Status | Existing implementation |
+|---|---|---|
+| SUMO scenarios | Implemented assets | Four copied scenarios under `src/scenarios/` |
+| TraCI simulation API | Implemented | `src/sumo/app.py` and `src/sumo/Controllers/` |
+| Traffic snapshot extraction | Implemented for existing HGAT | `research/environment/traffic_environment.py` |
+| Reward calculation | Implemented for existing HGAT | `research/environment/reward_calculator.py` |
