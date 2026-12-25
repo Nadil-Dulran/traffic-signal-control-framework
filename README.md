@@ -40,3 +40,7 @@ The proposed methodology is:
 | Action validation | Planned | No standalone validator is currently present |
 | Response-time monitoring | Planned | No standalone monitor is currently present |
 | Experiments/evaluation | Partially documented | Existing HGAT evaluation helper only; experiment runners remain planned |
+
+The existing recurrent heterogeneous GAT is an actor-critic
+reinforcement-learning model. It is **not** DDQN and must not be reported as
+a DDQN implementation.
