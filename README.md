@@ -44,3 +44,19 @@ The proposed methodology is:
 The existing recurrent heterogeneous GAT is an actor-critic
 reinforcement-learning model. It is **not** DDQN and must not be reported as
 a DDQN implementation.
+
+## Repository structure
+
+```text
+traffic-signal-control-framework/
+├── config/
+│   ├── simulation_config.yaml
+│   ├── gat_config.yaml
+│   ├── ddqn_config.yaml
+│   ├── experiment_config.yaml
+│   └── settings.py
+├── src/
+│   ├── .sumo.cfg
+│   ├── scenarios/
+│   │   ├── grid2x2/
+│   │   ├── grid3x3/
