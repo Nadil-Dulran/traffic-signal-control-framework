@@ -17,6 +17,7 @@ from research.environment.traffic_environment import SumoManager
 
 
 SCENARIO_CONFIGS = {
+    "grid9x9": Path("src/scenarios/grid9x9/grid9x9.sumo.cfg"),
     "grid3x3": Path("src/scenarios/grid3x3/grid3x3.sumo.cfg"),
     "grid2x2": Path("src/scenarios/grid2x2/grid2x2.sumo.cfg"),
     "Katunayake": Path("src/scenarios/Katunayake/katunayake.sumocfg"),
@@ -195,7 +196,7 @@ def save_results(results: list[dict[str, Any]], output_path: Path | None = None)
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario", choices=SCENARIO_CONFIGS, default="grid3x3")
+    parser.add_argument("--scenario", choices=SCENARIO_CONFIGS, default="grid9x9")
     parser.add_argument("--seed", type=int, default=7, help="Base SUMO random seed.")
     parser.add_argument(
         "--duration",
