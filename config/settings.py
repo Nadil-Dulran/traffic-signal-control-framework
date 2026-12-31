@@ -3,14 +3,14 @@
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-SCENARIO_DIR = PROJECT_ROOT / "src" / "scenarios" / "grid3x3"
+SCENARIO_DIR = PROJECT_ROOT / "src" / "scenarios" / "grid9x9"
 
 
 class SimConfig:
     SUMO_BINARY = "sumo-gui"
-    SUMO_CFG = str(SCENARIO_DIR / "grid3x3.sumo.cfg")
-    NET_FILE = str(SCENARIO_DIR / "grid3x3.net.xml")
-    ROUTE_FILE = str(SCENARIO_DIR / "grid3x3.rou.xml")
+    SUMO_CFG = str(SCENARIO_DIR / "grid9x9.sumo.cfg")
+    NET_FILE = str(SCENARIO_DIR / "grid9x9.net.xml")
+    ROUTE_FILE = str(SCENARIO_DIR / "grid9x9.rou.xml")
     STEP_LENGTH = 1.0
     WARMUP_STEPS = 500
     MIN_GREEN_TIME = 5
