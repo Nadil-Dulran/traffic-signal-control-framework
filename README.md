@@ -42,8 +42,8 @@ The proposed methodology is:
 | Experiments/evaluation | Partially documented | Existing HGAT evaluation helper only; experiment runners remain planned |
 
 The existing recurrent heterogeneous GAT is an actor-critic
-reinforcement-learning model. It is **not** DDQN and must not be reported as
-a DDQN implementation.
+reinforcement-learning model. It is **not** till DDQN and must not be reported as
+a DDQN implementation and continue to implement.
 
 ## Repository structure
 
