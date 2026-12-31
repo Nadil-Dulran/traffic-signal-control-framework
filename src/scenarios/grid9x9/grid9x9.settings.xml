@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewsettings>
+    <viewport zoom="40" x="1000" y="1000"/>
+    <delay value="100"/>
+    <scheme name="real world">
+        <background backgroundColor="0.20,0.50,0.20"
+                    showGrid="0" gridXSize="100.00" gridYSize="100.00"/>
+        <vehicles vehicleQuality="2" minVehicleSize="1.50"
+                  vehicleExaggeration="1.50" showBlinker="1"/>
+    </scheme>
+</viewsettings>
