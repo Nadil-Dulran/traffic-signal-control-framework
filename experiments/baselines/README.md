@@ -4,14 +4,14 @@ Run from the repository root:
 
 ```sh
 .venv/bin/python -m experiments.baselines.fixed_time \
-  --scenario grid3x3 \
+  --scenario grid9x9 \
   --seed 7 \
   --duration 600 \
   --runs 3
 ```
 
-Supported scenario names are `grid3x3`, `grid2x2`, `Katunayake`, and
-`RealMapRajagiriyaToKollupitiya`. The default is `grid3x3`. Run `--help` for
+Supported scenario names are `grid9x9`, `grid3x3`, `grid2x2`, `Katunayake`, and
+`RealMapRajagiriyaToKollupitiya`. The default is `grid9x9`. Run `--help` for
 available options. Independent runs use successive seeds beginning at the
 specified base seed. Results are written as JSON under
 `results/metrics/fixed_time/`; `--output` can select a different JSON path.
