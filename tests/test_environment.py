@@ -18,7 +18,7 @@ def test_scenario_config_references_exist():
     configs = list(SCENARIOS_ROOT.glob("*/*.sumo.cfg"))
     configs.extend(SCENARIOS_ROOT.glob("*/*.sumocfg"))
 
-    assert len(configs) == 4
+    assert len(configs) == 5
     for config_path in configs:
         root = ET.parse(config_path).getroot()
         for element in root.iter():
@@ -34,6 +34,48 @@ def test_root_sumo_config_references_copied_grid():
     for element in root.iter():
         if element.tag.endswith("-file") and "value" in element.attrib:
             assert (root_config.parent / element.attrib["value"]).is_file()
+
+
+def test_default_simulation_config_is_grid9x9():
+    assert SimConfig.SUMO_CFG.endswith("grid9x9/grid9x9.sumo.cfg")
+    assert SimConfig.NET_FILE.endswith("grid9x9/grid9x9.net.xml")
+    assert SimConfig.ROUTE_FILE.endswith("grid9x9/grid9x9.rou.xml")
+
+
+def test_grid9x9_gui_settings_center_view_and_use_green_background():
+    config_path = SCENARIOS_ROOT / "grid9x9" / "grid9x9.sumo.cfg"
+    config_root = ET.parse(config_path).getroot()
+    settings_value = config_root.find(".//gui-settings-file").get("value")
+    settings_path = config_path.parent / settings_value
+    settings_root = ET.parse(settings_path).getroot()
+    viewport = settings_root.find("viewport")
+    background = settings_root.find(".//background")
+
+    assert viewport is not None
+    assert (viewport.get("x"), viewport.get("y")) == ("1000", "1000")
+    assert background is not None
+    assert background.get("backgroundColor") == "0.20,0.50,0.20"
+    routes_root = ET.parse(SCENARIOS_ROOT / "grid9x9" / "grid9x9.rou.xml").getroot()
+    assert len(routes_root.findall("vehicle")) == 1800
+
+
+@pytest.mark.skipif(shutil.which("sumo") is None, reason="SUMO binary is not installed")
+def test_grid9x9_headless_environment_has_81_signalized_intersections():
+    network_path = SCENARIOS_ROOT / "grid9x9" / "grid9x9.net.xml"
+    config_path = SCENARIOS_ROOT / "grid9x9" / "grid9x9.sumo.cfg"
+    environment = SumoRLEnvironment(
+        config_path,
+        use_gui=False,
+        decision_interval=1,
+        episode_length=1,
+        network_file=network_path,
+    )
+    try:
+        observation, _ = environment.reset(seed=5)
+        assert len(observation["intersection_ids"]) == 81
+        assert all(len(mask) >= 1 for mask in observation["action_masks"].values())
+    finally:
+        environment.close()
 
 
 def fake_program(states):
@@ -270,7 +312,7 @@ def test_manager_start_raises_runtime_error_instead_of_exiting(monkeypatch):
 @pytest.mark.skipif(shutil.which("sumo") is None, reason="SUMO binary is not installed")
 def test_headless_grid3x3_environment_integration():
     environment = SumoRLEnvironment(
-        SimConfig.SUMO_CFG,
+        SCENARIOS_ROOT / "grid3x3" / "grid3x3.sumo.cfg",
         use_gui=False,
         decision_interval=1,
         episode_length=12,
